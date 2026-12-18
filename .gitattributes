@@ -1,0 +1,5 @@
+*.pdf binary
+*.png binary
+*.sqlite3 binary
+*.zip binary
+data/looking-glass.txt -text -whitespace

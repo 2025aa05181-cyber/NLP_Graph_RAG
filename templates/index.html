@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiction Lore · Group 109</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap header-row"><span>Group 109 / Books &amp; Fiction Lore</span><span>{{ model }}</span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Fiction Lore</h1>
+      <p>Ask a question and follow the evidence across books, excerpts, and scans.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel corpus" aria-labelledby="corpus-title">
+        <h2 id="corpus-title">Corpus</h2>
+        <div id="counts" class="counts" aria-live="polite">Loading corpus…</div>
+        <ul id="documents" class="documents"></ul>
+        <form id="ingest-form">
+          <label for="files">Add PDF, TXT, PNG, or JPEG</label>
+          <input id="files" name="files" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg" multiple required>
+          <div class="actions">
+            <button type="submit">Index files</button>
+            <button id="sample" type="button" class="secondary">Index Alice corpus</button>
+          </div>
+        </form>
+        <p id="ingest-status" class="status" role="status"></p>
+        <ul id="ingest-results" class="documents"></ul>
+        <a href="/api/stats?download=1" class="export">Download graph statistics</a>
+      </section>
+      <section class="panel query" aria-labelledby="query-title">
+        <h2 id="query-title">Ask the corpus</h2>
+        <form id="query-form">
+          <label class="sr-only" for="question">Question</label>
+          <textarea id="question" maxlength="600" rows="3" required>{{ example }}</textarea>
+          <fieldset>
+            <legend>Retrieval mode</legend>
+            <label><input name="mode" type="radio" value="compare" checked> Compare</label>
+            <label><input name="mode" type="radio" value="vector"> Vector-only</label>
+            <label><input name="mode" type="radio" value="graph"> Graph RAG</label>
+          </fieldset>
+          <div class="actions">
+            <button id="ask" type="submit">Run question</button>
+            <button id="export" type="button" class="secondary" hidden>Download comparison</button>
+          </div>
+        </form>
+        <p id="query-status" class="status" role="status"></p>
+        <div id="results" class="results"></div>
+      </section>
+    </div>
+    <footer>Corpus editions from <a href="https://www.gutenberg.org/">Project Gutenberg</a> and the Duke University Libraries scan. <a href="https://www.gutenberg.org/policy/license.html">Project Gutenberg license</a></footer>
+  </main>
+</body>
+</html>
