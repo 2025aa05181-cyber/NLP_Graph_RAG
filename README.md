@@ -41,6 +41,9 @@ Copy `.env.example` to `.env`. The default settings use local Ollama. For a shar
 - Which resident of Wonderland gives Alice directions to the March Hare, and which chess piece does Alice play in the Looking-Glass?
 - Who claims to rescue Alice in the Looking-Glass?
 - What is Alice’s street address? Use this to check the app’s handling of missing evidence.
+- Who replied, “IT DOES THE BOOTS AND SHOES”? Graph RAG gives exact phrase matches priority and cites the Gryphon’s reply in `wonderland.pdf`.
+
+For a quote lookup, both modes embed the phrase itself. Graph RAG also looks for that phrase in indexed passages and prioritizes exact matches. For speaker questions, each mode generates an answer only when its retrieved passages contain the phrase.
 
 ## Source manifest and recreation
 
